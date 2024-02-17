@@ -42,6 +42,7 @@ const log = new ConsoleLogger(Config)
 
 Display is how the package will display in the console
 The default one is this:
+
 ![image](https://github.com/fluxbot-eu/better-console/assets/106913620/f1a2170f-4dcd-4139-a570-2622978e0f92)
 
 But you also can make it you way:
@@ -84,12 +85,72 @@ log.database("hello world")
 ```
 
 Which will give with the default display:
+
 ![image](https://github.com/fluxbot-eu/better-console/assets/106913620/a1a98bb3-c41b-4707-9ea7-92ed88b6f010)
 
+# Advanced
 ## Creating Custom levels
 To create custom levels, you need to use the `log.custom` function
 
 ```javascript
 import { log } from "./logger.js"
+import { Colors } from '@fluxbot/better-console'
+// or
+const { Colors } = require('@fluxbot/better-console')
 
-log.custom()
+log.custom("prefix", Colors.Green, "hello world")
+//          Prefix       Color        Data
+```
+
+It will give:
+
+![image](https://github.com/fluxbot-eu/better-console/assets/106913620/2a67314f-69df-47bf-8ee3-120fd44fcff0)
+
+
+## Colors
+better-console has an built-in light-weight color system which allows you to colorize you text !
+
+```javascript
+let Colors = {
+    BgBlack: "\u001b[40m",
+    BgBlue: "\u001b[44m",
+    BgCyan: "\u001b[46m",
+    BgGreen: "\u001b[42m",
+    BgGrey: "\u001b[90m",
+    BgMagenta: "\u001b[45m",
+    BgRed: "\u001b[41m",
+    BgWhite: "\u001b[47m",
+    BgYellow: "\u001b[103m",
+    BgOrange: "\x1b[48;5;202m",
+    BgClose: "\u001b[49m",
+
+    Black: "\u001b[30m",
+    Blue: "\u001b[34m",
+    Cyan: "\u001b[36m",
+    Green: "\u001b[32m",
+    Grey: "\u001b[90m",
+    Magenta: "\u001b[35m",
+    Red: "\u001b[31m",
+    White: "\u001b[37m",
+    Yellow: "\u001b[93m",
+    Orange: "\x1b[38;5;208m",
+    Close: "\u001b[39m",
+
+    Reset: "\u001b[0m",
+}
+```
+
+### You ABSOLUTLY need to use it like that:
+
+```javascript
+log.info(`${Colors.BgBlue}Hello world in BgBlue !${Colors.BgClose}`) // Backgroud blue (BgClose)
+log.info(`${Colors.BgMagenta}Hello world in BgMagenta !${Colors.BgClose}`) // Backgroud magenta (BgClose)
+
+log.info(`${Colors.Blue}Hello world in Blue !${Colors.Close}`) // Text in blue (Close)
+log.info(`${Colors.Magenta}Hello world in Magenta !${Colors.Close}`) // Text in magenta (Close)
+```
+
+It will give:
+
+![image](https://github.com/fluxbot-eu/better-console/assets/106913620/a07c552a-6dfd-4022-b2a8-672e44bc0441)
+
