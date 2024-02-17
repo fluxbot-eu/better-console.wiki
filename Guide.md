@@ -1,4 +1,4 @@
-## Creating an ConsoleLogger and ConsoleConfig
+# Creating an ConsoleLogger and ConsoleConfig
 
 To start, you will need to create a new Instance of an ConsoleLogger:
 
@@ -59,7 +59,7 @@ const log = new ConsoleLogger(Config)
 ```
 We will come to variables later ;)
 
-## Using the logger
+# Using the logger
 To use the logger, you can make a file logger.js or logger.ts where you add the previous code and adding an export in front
 
 Then, you should able to invoke "log" by importing
